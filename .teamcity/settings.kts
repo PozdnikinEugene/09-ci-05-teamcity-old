@@ -32,7 +32,7 @@ project {
 }
 
 object Build5 : BuildType({
-    name = "Build 5"
+    name = "My_Build"
 
     artifactRules = "target/*.jar"
 
