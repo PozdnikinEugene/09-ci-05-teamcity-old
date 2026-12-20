@@ -39,5 +39,9 @@ public class WelcomerTest {
 	@Test
 	public void shouldContainHunter() {
     	assertThat(welcomer.sayHunterReplyTest(), containsString("hunter"));
+    }
+	@Test
+	public void shouldContainHunter() {
+    	assertThat(welcomer.sayHunterReplyTestTwo(), containsString("hunter"));
     }	
 }
