@@ -30,26 +30,9 @@ project {
 
     buildType(Build3)
     buildType(Build4)
-    buildType(Build1)
     buildType(Build2)
     buildType(Build5)
 }
-
-object Build1 : BuildType({
-    name = "Build 1"
-
-    vcs {
-        root(DslContext.settingsRoot)
-    }
-
-    steps {
-        maven {
-            id = "Maven2"
-            goals = "clean test"
-            runnerArgs = "-Dmaven.test.failure.ignore=true"
-        }
-    }
-})
 
 object Build2 : BuildType({
     name = "Build 2"
