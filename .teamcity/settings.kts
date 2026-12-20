@@ -1,6 +1,4 @@
 import jetbrains.buildServer.configs.kotlin.*
-import jetbrains.buildServer.configs.kotlin.buildSteps.maven
-import jetbrains.buildServer.configs.kotlin.triggers.vcs
 
 /*
 The settings script is an entry point for defining a TeamCity
@@ -27,43 +25,4 @@ To debug in IntelliJ Idea, open the 'Maven Projects' tool window (View
 version = "2026.3"
 
 project {
-
-    buildType(Build5)
 }
-
-object Build5 : BuildType({
-    name = "My_Build"
-
-    artifactRules = "target/*.jar"
-
-    vcs {
-        root(DslContext.settingsRoot)
-    }
-
-    steps {
-        maven {
-            id = "Maven2"
-
-            conditions {
-                equals("teamcity.build.branch", "master")
-            }
-            goals = "clean deploy"
-            runnerArgs = "-Dmaven.test.failure.ignore=true"
-            userSettingsSelection = "settings.xml"
-        }
-        maven {
-            name = "Not master"
-            id = "Maven2_1"
-
-            conditions {
-                doesNotEqual("teamcity.build.branch", "master")
-            }
-            goals = "clean test"
-        }
-    }
-
-    triggers {
-        vcs {
-        }
-    }
-})
