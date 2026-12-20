@@ -28,26 +28,9 @@ version = "2026.3"
 
 project {
 
-    buildType(Build3)
     buildType(Build4)
     buildType(Build5)
 }
-
-object Build3 : BuildType({
-    name = "Build 3"
-
-    vcs {
-        root(DslContext.settingsRoot)
-    }
-
-    steps {
-        maven {
-            id = "Maven2"
-            goals = "clean test"
-            runnerArgs = "-Dmaven.test.failure.ignore=true"
-        }
-    }
-})
 
 object Build4 : BuildType({
     name = "Build 4"
