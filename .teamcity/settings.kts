@@ -137,7 +137,9 @@ object Build5 : BuildType({
             userSettingsSelection = "settings.xml"
         }
         maven {
+            name = "Not master"
             id = "Maven2_1"
+            goals = "clean test"
         }
     }
 
