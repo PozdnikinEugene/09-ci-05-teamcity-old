@@ -6,5 +6,7 @@ public class HelloPlayer{
 		System.out.println(welcomer.sayWelcome());
 		System.out.println(welcomer.sayFarewell());
 		System.out.println(welcomer.sayHunterReply());
+		System.out.println(welcomer.sayHunterReplyTest());
+		System.out.println(welcomer.sayHunterReplyTestTwo());
 	}
 }
