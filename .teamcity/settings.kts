@@ -121,6 +121,8 @@ object Build4 : BuildType({
 object Build5 : BuildType({
     name = "Build 5"
 
+    artifactRules = "target/*.jar"
+
     vcs {
         root(DslContext.settingsRoot)
     }
