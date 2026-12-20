@@ -1,5 +1,6 @@
 import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.buildSteps.maven
+import jetbrains.buildServer.configs.kotlin.triggers.vcs
 
 /*
 The settings script is an entry point for defining a TeamCity
@@ -31,6 +32,7 @@ project {
     buildType(Build4)
     buildType(Build1)
     buildType(Build2)
+    buildType(Build5)
     buildType(Build)
 }
 
@@ -112,6 +114,19 @@ object Build4 : BuildType({
             goals = "clean deploy"
             runnerArgs = "-Dmaven.test.failure.ignore=true"
             userSettingsSelection = "settings.xml"
+        }
+    }
+})
+
+object Build5 : BuildType({
+    name = "Build 5"
+
+    vcs {
+        root(DslContext.settingsRoot)
+    }
+
+    triggers {
+        vcs {
         }
     }
 })
