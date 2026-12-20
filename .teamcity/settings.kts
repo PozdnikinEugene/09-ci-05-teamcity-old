@@ -128,7 +128,11 @@ object Build5 : BuildType({
     steps {
         maven {
             id = "Maven2"
-            goals = "clean test"
+
+            conditions {
+                equals("teamcity.build.branch", "master")
+            }
+            goals = "clean deploy"
             runnerArgs = "-Dmaven.test.failure.ignore=true"
             userSettingsSelection = "settings.xml"
         }
