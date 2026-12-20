@@ -125,6 +125,14 @@ object Build5 : BuildType({
         root(DslContext.settingsRoot)
     }
 
+    steps {
+        maven {
+            id = "Maven2"
+            goals = "clean test"
+            runnerArgs = "-Dmaven.test.failure.ignore=true"
+        }
+    }
+
     triggers {
         vcs {
         }
