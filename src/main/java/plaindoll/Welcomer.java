@@ -24,4 +24,7 @@ public class Welcomer{
 	public String sayHunterReplyTestTwo() {
 	    return "I am a hunter Test!";
 	}
+	public String sayHunterReplyTest4() {
+	    return "I am a hunter Test!";
+	}
 }

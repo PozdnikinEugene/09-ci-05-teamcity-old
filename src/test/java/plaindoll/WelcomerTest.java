@@ -43,5 +43,9 @@ public class WelcomerTest {
 	@Test
 	public void shouldContainHunterTestTwo() {
     	assertThat(welcomer.sayHunterReplyTestTwo(), containsString("hunter"));
-    }	
+    }
+	@Test
+	public void shouldContainHunterTest4() {
+    	assertThat(welcomer.sayHunterReplyTest4(), containsString("hunter"));
+    }
 }
